@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assessment de Liderança — hub40</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #03070C; --bg2: #0A1426; --ink: #FFFFFF; --ink2: #AEB9D6; --ink3: #6E7A99;
+  --accent: #1F6BFF; --accent-light: rgba(31,107,255,.14); --accent-mid: #5C93FF;
+  --teal: #2BD9B9; --teal-light: rgba(43,217,185,.12); --teal-mid: #5DCAA5;
+  --blue: #1F6BFF; --blue-light: rgba(31,107,255,.12);
+  --gold: #F5B83D; --gold-light: rgba(245,184,61,.12);
+  --border: rgba(255,255,255,.10); --border-strong: rgba(255,255,255,.18);
+  --r: 12px; --t: .16s cubic-bezier(.4,0,.2,1);
+  --panel: rgba(255,255,255,.04);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: linear-gradient(160deg, #03070C 0%, #0A2E78 140%); background-attachment: scroll; color: var(--ink); min-height: 100vh; line-height: 1.6; }
+
+/* ─── LAYOUT ─── */
+.shell { max-width: 780px; margin: 0 auto; padding: 0 24px 80px; }
+
+/* ─── COVER ─── */
+.cover { padding: 52px 0 36px; border-bottom: 1px solid var(--border); margin-bottom: 36px; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-mid); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.eyebrow::before { content: ''; display: block; width: 24px; height: 1.5px; background: var(--accent-mid); }
+.cover h1 { font-family: 'Outfit', sans-serif; font-size: clamp(26px, 5vw, 38px); font-weight: 600; line-height: 1.15; margin-bottom: 14px; }
+.cover h1 em { font-style: normal; font-weight: 700; color: var(--accent-mid); }
+.cover-desc { font-size: 15px; color: var(--ink2); max-width: 520px; line-height: 1.7; margin-bottom: 24px; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: var(--ink2); background: var(--panel); border: 1px solid var(--border); padding: 4px 11px; border-radius: 20px; }
+
+/* ─── PROGRESS ─── */
+.prog-wrap { position: sticky; top: 0; z-index: 100; background: rgba(3,7,12,.85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 8px 0; }
+.prog-inner { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+.prog-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink3); margin-bottom: 5px; }
+.prog-meta span:last-child { color: var(--accent-mid); font-weight: 500; }
+.prog-track { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--accent); border-radius: 2px; width: 0%; transition: width .4s cubic-bezier(.4,0,.2,1); }
+
+/* ─── ID SECTION ─── */
+.id-box { background: var(--panel); border: 1px solid var(--border); border-radius: var(--r); padding: 22px; margin-bottom: 32px; }
+.id-box h3 { font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 14px; }
+.id-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.id-grid .full { grid-column: 1 / -1; }
+.fl { display: block; font-size: 12px; font-weight: 500; color: var(--ink2); margin-bottom: 4px; }
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 8px;
+  background: rgba(255,255,255,.03); font-family: 'Inter', sans-serif; font-size: 14px; color: var(--ink); outline: none;
+  transition: border-color var(--t);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(31,107,255,.18); }
+textarea { resize: vertical; min-height: 68px; }
+select option { background: #0A1426; color: var(--ink); }
+
+/* ─── SECTION ─── */
+.section { margin-bottom: 40px; }
+.sec-head { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 18px; padding-bottom: 13px; border-bottom: 1px solid var(--border); }
+.sec-num { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; margin-top: 3px; }
+.nD { background: var(--accent-light); color: var(--accent-mid); }
+.nE { background: var(--teal-light); color: var(--teal); }
+.nC { background: var(--blue-light); color: var(--accent-mid); }
+.nR { background: var(--gold-light); color: var(--gold); }
+.sec-tag { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 2px; }
+.tD { color: var(--accent-mid); } .tE { color: var(--teal); } .tC { color: var(--accent-mid); } .tR { color: var(--gold); }
+.sec-title { font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 600; }
+.sec-sub { font-size: 13px; color: var(--ink3); }
+
+/* ─── CALLOUT ─── */
+.callout { border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 9px 13px; font-size: 13px; color: var(--ink2); margin-bottom: 14px; background: var(--accent-light); line-height: 1.5; }
+.callout.teal { background: var(--teal-light); border-color: var(--teal); }
+
+/* ─── QUESTION ─── */
+.q { margin-bottom: 14px; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--r); background: var(--panel); transition: border-color var(--t); }
+.q:hover { border-color: var(--border-strong); }
+.q.ok { border-color: rgba(31,107,255,.45); background: rgba(31,107,255,.06); }
+.qnum { font-size: 11px; font-weight: 500; color: var(--ink3); margin-bottom: 4px; display: block; }
+.qtext { font-size: 14px; color: var(--ink); margin-bottom: 12px; line-height: 1.55; }
+.qtext strong { font-weight: 600; }
+
+/* ─── LIKERT ─── */
+.likert { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.likert label { flex: 1; display: flex; flex-direction: column; align-items: center; cursor: pointer; padding: 7px 3px; border-right: 1px solid var(--border); text-align: center; transition: background var(--t); }
+.likert label:last-child { border-right: none; }
+.likert label:hover { background: rgba(255,255,255,.05); }
+.likert input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+.likert label.sel { background: var(--accent-light); }
+.lv { font-size: 14px; font-weight: 500; color: var(--ink2); margin-bottom: 2px; }
+.ll { font-size: 10px; color: var(--ink3); line-height: 1.3; }
+.likert label.sel .lv { color: var(--accent-mid); }
+
+/* ─── RANK ─── */
+.rank-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.rank-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); cursor: grab; user-select: none; transition: border-color var(--t), box-shadow var(--t); font-size: 13px; line-height: 1.45; color: var(--ink2); }
+.rank-item:active { cursor: grabbing; box-shadow: 0 3px 14px rgba(0,0,0,.3); }
+.rank-item.drag-over { border-color: var(--accent); background: var(--accent-light); }
+.rbadge { width: 22px; height: 22px; border-radius: 6px; background: var(--bg2); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: var(--ink2); flex-shrink: 0; margin-top: 1px; transition: background var(--t), color var(--t); }
+.rank-item:nth-child(1) .rbadge { background: var(--accent-light); color: var(--accent-mid); }
+.rank-item:nth-child(2) .rbadge { background: var(--teal-light); color: var(--teal); }
+.rdrag { margin-left: auto; color: var(--ink3); opacity: .4; flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+
+/* ─── DISC SUB LABEL ─── */
+.disc-sub { font-size: 11px; font-weight: 600; color: var(--accent-mid); letter-spacing: .1em; text-transform: uppercase; margin: 18px 0 8px; }
+.disc-sub:first-of-type { margin-top: 2px; }
+
+/* ─── SUBMIT ─── */
+.submit-area { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.btn { padding: 11px 26px; background: var(--accent); color: white; border: none; border-radius: 8px; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity var(--t), transform var(--t); }
+.btn:hover { opacity: .87; }
+.btn:active { transform: scale(.98); }
+.btn-sec { background: transparent; color: var(--ink2); border: 1px solid var(--border-strong); }
+.btn-sec:hover { background: var(--panel); opacity: 1; }
+.snote { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+
+/* ════════════════════════════════════════
+   RESULT VIEWS
+════════════════════════════════════════ */
+.result-wrap { display: none; }
+.result-wrap.show { display: block; }
+
+/* Selector tabs */
+.view-tabs { display: flex; gap: 0; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; margin-bottom: 28px; }
+.vtab { flex: 1; padding: 10px; font-size: 13px; font-weight: 500; text-align: center; cursor: pointer; background: var(--panel); color: var(--ink2); border-right: 1px solid var(--border-strong); transition: background var(--t), color var(--t); }
+.vtab:last-child { border-right: none; }
+.vtab.active { background: var(--accent); color: white; }
+
+.view { display: none; }
+.view.active { display: block; }
+
+/* ─── REPORT COMMON ─── */
+.rpt-header { margin-bottom: 28px; padding-bottom: 20px; border-bottom: 2px solid var(--border-strong); }
+.rpt-eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-mid); margin-bottom: 6px; }
+.rpt-name { font-family: 'Outfit', sans-serif; font-size: 26px; font-weight: 600; margin-bottom: 2px; }
+.rpt-meta { font-size: 13px; color: var(--ink2); }
+
+.rpt-section { margin-bottom: 28px; }
+.rpt-section-title { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 14px; }
+
+/* Score cards row */
+.score-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+.score-card { padding: 14px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); text-align: center; }
+.sc-label { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 5px; }
+.sc-val { font-size: 26px; font-weight: 600; line-height: 1; margin-bottom: 3px; }
+.sc-pct { font-size: 11px; color: var(--ink3); }
+
+/* Big profile card */
+.profile-card { padding: 20px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel); margin-bottom: 18px; display: flex; gap: 20px; align-items: flex-start; }
+.profile-badge { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; flex-shrink: 0; }
+.profile-content { flex: 1; }
+.profile-dim { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 3px; }
+.profile-name { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 600; margin-bottom: 5px; }
+.profile-desc { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+
+/* Radar / chart area */
+.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; align-items: start; }
+.chart-box { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #FFFFFF; }
+.chart-title { font-size: 12px; font-weight: 500; color: #5A6680; margin-bottom: 12px; }
+.chart-canvas { width: 100% !important; }
+
+/* Bar list */
+.bar-list { display: flex; flex-direction: column; gap: 9px; }
+.bar-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.bar-label { width: 110px; color: var(--ink2); font-size: 12px; flex-shrink: 0; }
+.bar-track { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; transition: width 1s cubic-bezier(.4,0,.2,1); }
+.bar-val { width: 32px; text-align: right; font-size: 12px; font-weight: 500; color: var(--ink2); }
+
+/* Insight boxes */
+.insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.insight-box { padding: 14px; border-radius: 10px; border: 1px solid var(--border); }
+.ib-label { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 5px; }
+.ib-text { font-size: 13px; color: var(--ink2); line-height: 1.55; }
+
+/* Cross matrix */
+.cross-box { padding: 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); margin-bottom: 16px; }
+.cross-title { font-size: 12px; font-weight: 500; color: var(--ink2); margin-bottom: 10px; }
+.cross-content { font-size: 13px; color: var(--ink); line-height: 1.65; }
+
+/* Open answers */
+.open-list { display: flex; flex-direction: column; gap: 10px; }
+.open-item { padding: 13px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); }
+.oi-label { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--ink3); margin-bottom: 4px; }
+.oi-text { font-size: 13px; color: var(--ink); line-height: 1.6; }
+
+/* Competency radar labels */
+.comp-labels { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.comp-row-label { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.comp-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.comp-name { color: var(--ink2); flex: 1; }
+.comp-score { font-weight: 500; color: var(--ink); }
+
+/* Ponto cego section */
+.blind-spot { background: var(--accent-light); border: 1.5px solid rgba(31,107,255,.3); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.blind-title { font-size: 12px; font-weight: 600; color: var(--accent-mid); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 8px; }
+.blind-items { display: flex; flex-direction: column; gap: 6px; }
+.blind-item { font-size: 13px; color: var(--ink2); padding-left: 16px; position: relative; line-height: 1.5; }
+.blind-item::before { content: '→'; position: absolute; left: 0; color: var(--accent-mid); font-size: 12px; }
+
+/* ─── GESTOR VIEW extra ─── */
+.gest-header { background: var(--panel); border: 1px solid var(--border); color: var(--ink); border-radius: 12px; padding: 20px 22px; margin-bottom: 22px; }
+.gest-title { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 600; margin-bottom: 2px; }
+.gest-sub { font-size: 13px; opacity: .65; }
+.gest-meta-row { display: flex; gap: 16px; margin-top: 10px; flex-wrap: wrap; }
+.gest-pill { background: rgba(255,255,255,.10); border: 1px solid var(--border); border-radius: 20px; padding: 3px 11px; font-size: 11px; font-weight: 500; }
+
+.flag-box { border-left: 3px solid var(--accent); padding: 12px 14px; border-radius: 0 8px 8px 0; background: var(--accent-light); margin-bottom: 10px; }
+.flag-title { font-size: 12px; font-weight: 500; color: var(--accent-mid); margin-bottom: 4px; }
+.flag-text { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+
+.gest-recom { background: rgba(43,217,185,.08); border: 1px solid rgba(43,217,185,.3); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.gest-recom-title { font-size: 12px; font-weight: 600; color: var(--teal); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .06em; }
+.recom-list { display: flex; flex-direction: column; gap: 5px; }
+.recom-item { font-size: 13px; color: var(--ink2); padding-left: 14px; position: relative; line-height: 1.5; }
+.recom-item strong { color: var(--ink); font-weight: 600; }
+.recom-item::before { content: '·'; position: absolute; left: 4px; color: var(--teal); font-weight: 700; }
+
+.print-btn-row { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+
+/* ════════════════════════════════════════
+   PRINT STYLES
+════════════════════════════════════════ */
+@media print {
+  .prog-wrap, .cover, #form-area, .view-tabs, .print-btn-row, .submit-area { display: none !important; }
+  .result-wrap { display: block !important; }
+  .view { display: none !important; }
+  .view.print-active { display: block !important; }
+  body { background: #FFFFFF; color: #0A1733; }
+  .shell { padding: 0 20px; max-width: 100%; }
+  .q, .chart-box, .score-card, .profile-card, .open-item, .insight-box { break-inside: avoid; }
+  .rpt-section { break-inside: avoid; }
+  .score-row { grid-template-columns: repeat(4,1fr); }
+  .chart-row { grid-template-columns: 1fr 1fr; }
+  .insight-grid { grid-template-columns: 1fr 1fr; }
+  .rpt-name, .gest-title, .profile-name, .sec-title { color: #0A1733; }
+  .rpt-meta, .gest-sub, .cross-content, .oi-text, .ib-text, .profile-desc, .flag-text, .recom-item, .blind-item, .comp-name, .comp-score, .bar-label, .bar-val { color: #1C1A16; }
+  .panel, .q, .score-card, .profile-card, .cross-box, .open-item, .insight-box, .gest-header, .flag-box, .gest-recom, .blind-spot { background: #F7F8FA !important; border-color: #E2E6ED !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="prog-wrap">
+  <div class="prog-inner">
+
+    <div class="prog-meta"><span id="prog-text">Seção 1 de 5</span><span id="prog-pct">0%</span></div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+  </div>
+</div>
+
+<div class="shell">
+
+<!-- ──────────── COVER ──────────── -->
+<div class="cover">
+  <img src="data:image/png;base64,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" alt="hub40" style="height:28px;margin-bottom:24px;">
+  <div class="eyebrow">Círculo de Liderança · hub40</div>
+  <h1>Assessment de <em>Liderança Individual</em></h1>
+  <p class="cover-desc">Combinação de DISC (comportamento observável) e Eneagrama (padrões motivacionais) para gerar um perfil completo de liderança com análises automáticas e relatório para gestão.</p>
+  <div class="pills">
+    <span class="pill">~20 minutos</span>
+    <span class="pill">Respostas confidenciais</span>
+    <span class="pill">2 relatórios gerados automaticamente</span>
+  </div>
+</div>
+
+<!-- ──────────── FORM ──────────── -->
+<div id="form-area">
+
+  <div class="id-box">
+    <h3>Identificação</h3>
+    <div class="id-grid">
+      <div><label class="fl">Nome completo</label><input type="text" id="f-nome" placeholder="Seu nome"></div>
+      <div><label class="fl">Cargo</label><input type="text" id="f-cargo" placeholder="Ex: Tech Lead"></div>
+      <div>
+        <label class="fl">Área / Empresa</label>
+        <select id="f-area">
+          <option value="">Selecione...</option>
+          <option>liveSEO · Tecnologia</option><option>liveSEO · Marketing</option>
+          <option>liveSEO · Conteúdo</option><option>liveSEO · Comercial</option>
+          <option>YAV Digital</option><option>Journey SEO</option><option>Outra</option>
+        </select>
+      </div>
+      <div>
+        <label class="fl">Tempo na função de liderança</label>
+        <select id="f-tempo">
+          <option value="">Selecione...</option>
+          <option>Menos de 6 meses</option><option>6 meses a 1 ano</option>
+          <option>1 a 3 anos</option><option>3 a 5 anos</option><option>Mais de 5 anos</option>
+        </select>
+      </div>
+      <div>
+        <label class="fl">Tamanho do time direto</label>
+        <select id="f-tamanho">
+          <option value="">Selecione...</option>
+          <option>1 a 3 pessoas</option><option>4 a 6 pessoas</option>
+          <option>7 a 10 pessoas</option><option>Mais de 10 pessoas</option>
+        </select>
+      </div>
+      <div><label class="fl">Data</label><input type="text" id="f-data" placeholder="dd/mm/aaaa"></div>
+    </div>
+  </div>
+
+  <form id="main-form" novalidate>
+
+    <!-- BLOCO D: DISC -->
+    <div class="section" data-sec="1">
+      <div class="sec-head">
+        <div class="sec-num nD">D</div>
+        <div>
+          <div class="sec-tag tD">DISC · Comportamento observável</div>
+          <div class="sec-title">Estilo de liderança em ação</div>
+          <div class="sec-sub">Avalie de 1 (discordo totalmente) a 5 (concordo totalmente) — últimas 4 semanas.</div>
+        </div>
+      </div>
+      <div class="callout">Pense em como você <strong>realmente age</strong>, não como gostaria de agir.</div>
+
+      <div class="disc-sub">D — Dominância</div>
+      <div class="q" data-q="d1"><span class="qnum">1 / 16</span><div class="qtext">Quando enfrento um problema do time, tomo a decisão e comunico — prefiro agir do que esperar consenso.</div>
+        <div class="likert" data-k="d1"><label><input type="radio" name="d1" value="1"><span class="lv">1</span><span class="ll">Discordo<br>totalmente</span></label><label><input type="radio" name="d1" value="2"><span class="lv">2</span></label><label><input type="radio" name="d1" value="3"><span class="lv">3</span><span class="ll">Neutro</span></label><label><input type="radio" name="d1" value="4"><span class="lv">4</span></label><label><input type="radio" name="d1" value="5"><span class="lv">5</span><span class="ll">Concordo<br>totalmente</span></label></div></div>
+
+      <div class="q" data-q="d2"><span class="qnum">2 / 16</span><div class="qtext">Fico impaciente quando o time demora para chegar a conclusões ou atrasa entregas que dependem de velocidade.</div>
+        <div class="likert" data-k="d2"><label><input type="radio" name="d2" value="1"><span class="lv">1</span></label><label><input type="radio" name="d2" value="2"><span class="lv">2</span></label><label><input type="radio" name="d2" value="3"><span class="lv">3</span></label><label><input type="radio" name="d2" value="4"><span class="lv">4</span></label><label><input type="radio" name="d2" value="5"><span class="lv">5</span></label></div></div>
+
+      <div class="q" data-q="d3"><span class="qnum">3 / 16</span><div class="qtext">Me sinto confortável defendendo uma posição difícil mesmo quando há pressão para ceder.</div>
+        <div class="likert" data-k="d3"><label><input type="radio" name="d3" value="1"><span class="lv">1</span></label><label><input type="radio" name="d3" value="2"><span class="lv">2</span></label><label><input type="radio" name="d3" value="3"><span class="lv">3</span></label><label><input type="radio" name="d3" value="4"><span class="lv">4</span></label><label><input type="radio" name="d3" value="5"><span class="lv">5</span></label></div></div>
+
+      <div class="q" data-q="d4"><span class="qnum">4 / 16</span><div class="qtext">Priorizo resultados acima do conforto imediato — sei que cobranças são necessárias para crescer.</div>
+        <div class="likert" data-k="d4"><label><input type="radio" name="d4" value="1"><span class="lv">1</span></label><label><input type="radio" name="d4" value="2"><span class="lv">2</span></label><label><input type="radio" name="d4" value="3"><span class="lv">3</span></label><label><input type="radio" name="d4" value="4"><span class="lv">4</span></label><label><input type="radio" name="d4" value="5"><span class="lv">5</span></label></div></div>
+
+      <div class="disc-sub">I — Influência</div>
+      <div class="q" data-q="i1"><span class="qnum">5 / 16</span><div class="qtext">Uso entusiasmo e otimismo para energizar o time, mesmo em momentos de pressão ou incerteza.</div>
+        <div class="likert" data-k="i1"><label><input type="radio" name="i1" value="1"><span class="lv">1</span></label><label><input type="radio" name="i1" value="2"><span class="lv">2</span></label><label><input type="radio" name="i1" value="3"><span class="lv">3</span></label><label><input type="radio" name="i1" value="4"><span class="lv">4</span></label><label><input type="radio" name="i1" value="5"><span class="lv">5</span></label></div></div>
+
+      <div class="q" data-q="i2"><span class="qnum">6 / 16</span><div class="qtext">Me destaco em apresentar ideias de forma envolvente e conquistar apoio para projetos e mudanças.</div>
+        <div class="likert" data-k="i2"><label><input type="radio" name="i2" value="1"><span class="lv">1</span></label><label><input type="radio" name="i2" value="2"><span class="lv">2</span></label><label><input type="radio" name="i2" value="3"><span class="lv">3</span></label><label><input type="radio" name="i2" value="4"><span class="lv">4</span></label><label><input type="radio" name="i2" value="5"><span class="lv">5</span></label></div></div>
+
+      <div class="q" data-q="i3"><span class="qnum">7 / 16</span><div class="qtext">Construo conexões genuínas — sei o que motiva cada pessoa do time individualmente.</div>
+        <div class="likert" data-k="i3"><label><input type="radio" name="i3" value="1"><span class="lv">1</span></label><label><input type="radio" name="i3" value="2"><span class="lv">2</span></label><label><input type="radio" name="i3" value="3"><span class="lv">3</span></label><label><input type="radio" name="i3" value="4"><span class="lv">4</span></label><label><input type="radio" name="i3" value="5"><span class="lv">5</span></label></div></div>
+
+      <div class="q" data-q="i4"><span class="qnum">8 / 16</span><div class="qtext">Em reuniões ou alinhamentos, tendo a ser quem mais fala e conduz o tom do encontro.</div>
+        <div class="likert" data-k="i4"><label><input type="radio" name="i4" value="1"><span class="lv">1</span></label><label><input type="radio" name="i4" value="2"><span class="lv">2</span></label><label><input type="radio" name="i4" value="3"><span class="lv">3</span></label><label><input type="radio" name="i4" value="4"><span class="lv">4</span></label><label><input type="radio" name="i4" value="5"><span class="lv">5</span></label></div></div>
+
+      <div class="disc-sub">S — Estabilidade</div>
+      <div class="q" data-q="s1"><span class="qnum">9 / 16</span><div class="qtext">Prefiro garantir que o time esteja seguro e alinhado antes de dar o próximo passo, mesmo que isso leve mais tempo.</div>
+        <div class="likert" data-k="s1"><label><input type="radio" name="s1" value="1"><span class="lv">1</span></label><label><input type="radio" name="s1" value="2"><span class="lv">2</span></label><label><input type="radio" name="s1" value="3"><span class="lv">3</span></label><label><input type="radio" name="s1" value="4"><span class="lv">4</span></label><label><input type="radio" name="s1" value="5"><span class="lv">5</span></label></div></div>
+
+      <div class="q" data-q="s2"><span class="qnum">10 / 16</span><div class="qtext">Me incomoda quando há mudanças frequentes de direção sem clareza de por quê aconteceram.</div>
+        <div class="likert" data-k="s2"><label><input type="radio" name="s2" value="1"><span class="lv">1</span></label><label><input type="radio" name="s2" value="2"><span class="lv">2</span></label><label><input type="radio" name="s2" value="3"><span class="lv">3</span></label><label><input type="radio" name="s2" value="4"><span class="lv">4</span></label><label><input type="radio" name="s2" value="5"><span class="lv">5</span></label></div></div>
+
+      <div class="q" data-q="s3"><span class="qnum">11 / 16</span><div class="qtext">Sou reconhecido(a) pela paciência ao ouvir — as pessoas me procuram quando precisam de apoio emocional.</div>
+        <div class="likert" data-k="s3"><label><input type="radio" name="s3" value="1"><span class="lv">1</span></label><label><input type="radio" name="s3" value="2"><span class="lv">2</span></label><label><input type="radio" name="s3" value="3"><span class="lv">3</span></label><label><input type="radio" name="s3" value="4"><span class="lv">4</span></label><label><input type="radio" name="s3" value="5"><span class="lv">5</span></label></div></div>
+
+      <div class="q" data-q="s4"><span class="qnum">12 / 16</span><div class="qtext">Valorizo consistência e previsibilidade — cumpro o que prometo e espero o mesmo das pessoas ao redor.</div>
+        <div class="likert" data-k="s4"><label><input type="radio" name="s4" value="1"><span class="lv">1</span></label><label><input type="radio" name="s4" value="2"><span class="lv">2</span></label><label><input type="radio" name="s4" value="3"><span class="lv">3</span></label><label><input type="radio" name="s4" value="4"><span class="lv">4</span></label><label><input type="radio" name="s4" value="5"><span class="lv">5</span></label></div></div>
+
+      <div class="disc-sub">C — Conformidade</div>
+      <div class="q" data-q="c1"><span class="qnum">13 / 16</span><div class="qtext">Antes de tomar decisões importantes, dedico tempo significativo a levantar dados, referências e riscos.</div>
+        <div class="likert" data-k="c1"><label><input type="radio" name="c1" value="1"><span class="lv">1</span></label><label><input type="radio" name="c1" value="2"><span class="lv">2</span></label><label><input type="radio" name="c1" value="3"><span class="lv">3</span></label><label><input type="radio" name="c1" value="4"><span class="lv">4</span></label><label><input type="radio" name="c1" value="5"><span class="lv">5</span></label></div></div>
+
+      <div class="q" data-q="c2"><span class="qnum">14 / 16</span><div class="qtext">Me incomoda quando processos são descumpridos ou quando o time age fora dos padrões estabelecidos.</div>
+        <div class="likert" data-k="c2"><label><input type="radio" name="c2" value="1"><span class="lv">1</span></label><label><input type="radio" name="c2" value="2"><span class="lv">2</span></label><label><input type="radio" name="c2" value="3"><span class="lv">3</span></label><label><input type="radio" name="c2" value="4"><span class="lv">4</span></label><label><input type="radio" name="c2" value="5"><span class="lv">5</span></label></div></div>
+
+      <div class="q" data-q="c3"><span class="qnum">15 / 16</span><div class="qtext">Prefiro entregar algo de alta qualidade com prazo estendido a entregar algo incompleto no prazo original.</div>
+        <div class="likert" data-k="c3"><label><input type="radio" name="c3" value="1"><span class="lv">1</span></label><label><input type="radio" name="c3" value="2"><span class="lv">2</span></label><label><input type="radio" name="c3" value="3"><span class="lv">3</span></label><label><input type="radio" name="c3" value="4"><span class="lv">4</span></label><label><input type="radio" name="c3" value="5"><span class="lv">5</span></label></div></div>
+
+      <div class="q" data-q="c4"><span class="qnum">16 / 16</span><div class="qtext">Sou criterioso(a) ao delegar — prefiro explicar em detalhe o que espero do que deixar aberto para interpretação.</div>
+        <div class="likert" data-k="c4"><label><input type="radio" name="c4" value="1"><span class="lv">1</span></label><label><input type="radio" name="c4" value="2"><span class="lv">2</span></label><label><input type="radio" name="c4" value="3"><span class="lv">3</span></label><label><input type="radio" name="c4" value="4"><span class="lv">4</span></label><label><input type="radio" name="c4" value="5"><span class="lv">5</span></label></div></div>
+    </div>
+
+    <!-- BLOCO E: ENEAGRAMA -->
+    <div class="section" data-sec="2">
+      <div class="sec-head">
+        <div class="sec-num nE">E</div>
+        <div>
+          <div class="sec-tag tE">Eneagrama · Padrão motivacional</div>
+          <div class="sec-title">O que te move como líder</div>
+          <div class="sec-sub">Ordene os grupos do que mais (1º) ao que menos (9º) te representa. Arraste para reordenar.</div>
+        </div>
+      </div>
+      <div class="callout teal">Não há tipo melhor. A ordem indica seus <strong>padrões motivacionais dominantes</strong> — o que o DISC não captura.</div>
+
+      <div class="q">
+        <span class="qnum">Ranking · Eneagrama</span>
+        <div class="qtext">Coloque em <strong>1º</strong> o grupo que mais te representa e em <strong>9º</strong> o que menos te representa.</div>
+        <ul class="rank-list" id="rank-enea">
+          <li class="rank-item" draggable="true" data-t="1"><span class="rbadge">1</span><span>Tenho um forte senso de certo e errado. Me incomoda quando padrões de qualidade são ignorados. Busco constantemente aprimorar o que faço. <em style="color:var(--ink3);font-size:12px;">(Perfeccionista)</em></span><span class="rdrag">⠿</span></li>
+          <li class="rank-item" draggable="true" data-t="2"><span class="rbadge">2</span><span>Meu foco é o bem-estar das pessoas. Fico atento ao que cada um precisa e me satisfaço ao ver o time crescer e se sentir visto. <em style="color:var(--ink3);font-size:12px;">(Prestativo)</em></span><span class="rdrag">⠿</span></li>
+          <li class="rank-item" draggable="true" data-t="3"><span class="rbadge">3</span><span>Sou orientado(a) a conquistas. Me energiza bater metas, ser reconhecido(a) e ver o time vencer. Imagem de eficiência importa. <em style="color:var(--ink3);font-size:12px;">(Realizador)</em></span><span class="rdrag">⠿</span></li>
+          <li class="rank-item" draggable="true" data-t="4"><span class="rbadge">4</span><span>Valorizo autenticidade e profundidade. Me incomoda quando tudo é superficial. O trabalho precisa ter significado real. <em style="color:var(--ink3);font-size:12px;">(Individualista)</em></span><span class="rdrag">⠿</span></li>
+          <li class="rank-item" draggable="true" data-t="5"><span class="rbadge">5</span><span>Prefiro observar antes de agir. Acumulo conhecimento antes de decidir. Me sinto seguro(a) quando tenho domínio do assunto. <em style="color:var(--ink3);font-size:12px;">(Investigador)</em></span><span class="rdrag">⠿</span></li>
+          <li class="rank-item" draggable="true" data-t="6"><span class="rbadge">6</span><span>Antecipo riscos e cenários negativos. Sou leal ao time. Busco segurança e consistência — desconfio de mudanças rápidas. <em style="color:var(--ink3);font-size:12px;">(Leal)</em></span><span class="rdrag">⠿</span></li>
+          <li class="rank-item" draggable="true" data-t="7"><span class="rbadge">7</span><span>Sou curioso(a) e entusiasmado(a) com possibilidades. Odeio rotina. Prefiro ambientes dinâmicos com liberdade para explorar. <em style="color:var(--ink3);font-size:12px;">(Entusiasta)</em></span><span class="rdrag">⠿</span></li>
+          <li class="rank-item" draggable="true" data-t="8"><span class="rbadge">8</span><span>Tenho presença forte. Defendo o time com intensidade. Me incomoda injustiça ou ambiguidade. Prefiro confronto a omissão. <em style="color:var(--ink3);font-size:12px;">(Desafiador)</em></span><span class="rdrag">⠿</span></li>
+          <li class="rank-item" draggable="true" data-t="9"><span class="rbadge">9</span><span>Crio harmonia e costumo mediar conflitos com naturalidade. Evito impor minha agenda. Facilito alinhamento entre perspectivas. <em style="color:var(--ink3);font-size:12px;">(Pacificador)</em></span><span class="rdrag">⠿</span></li>
+        </ul>
+      </div>
+
+      <div class="q"><span class="qnum">Aprofundamento 1</span>
+        <div class="qtext">Qual é o seu maior <strong>medo</strong> como líder — a situação que mais te tira do eixo?</div>
+        <textarea name="enea_medo" placeholder="Ex: errar na frente do time, perder o controle, não ser suficiente..."></textarea></div>
+
+      <div class="q"><span class="qnum">Aprofundamento 2</span>
+        <div class="qtext">Quando você está sob <strong>pressão</strong>, como seu comportamento como líder muda?</div>
+        <textarea name="enea_stress" placeholder="Ex: fico mais controlador(a), me isolo, perco a paciência..."></textarea></div>
+
+      <div class="q"><span class="qnum">Aprofundamento 3</span>
+        <div class="qtext">Qual é a sua <strong>necessidade mais profunda</strong> no papel de liderança?</div>
+        <textarea name="enea_nec" placeholder="Ex: ser reconhecido(a) como competente, fazer diferença, ter autonomia..."></textarea></div>
+    </div>
+
+    <!-- BLOCO C: COMPETÊNCIAS -->
+    <div class="section" data-sec="3">
+      <div class="sec-head">
+        <div class="sec-num nC">C</div>
+        <div>
+          <div class="sec-tag tC">Competências · Autopercepção</div>
+          <div class="sec-title">Onde você se vê hoje</div>
+          <div class="sec-sub">1 = inicial · 3 = em desenvolvimento · 5 = referência no grupo</div>
+        </div>
+      </div>
+      <div class="callout">Quanto mais preciso(a), mais útil será para o seu PDI. Não há resposta errada.</div>
+
+      <div class="q" data-q="cp1"><span class="qnum">Competência 1</span><div class="qtext"><strong>Comunicação e escuta ativa</strong> — clareza ao transmitir expectativas, qualidade da escuta em 1:1s</div>
+        <div class="likert" data-k="cp1"><label><input type="radio" name="cp1" value="1"><span class="lv">1</span><span class="ll">Inicial</span></label><label><input type="radio" name="cp1" value="2"><span class="lv">2</span></label><label><input type="radio" name="cp1" value="3"><span class="lv">3</span><span class="ll">Em dev.</span></label><label><input type="radio" name="cp1" value="4"><span class="lv">4</span></label><label><input type="radio" name="cp1" value="5"><span class="lv">5</span><span class="ll">Referência</span></label></div></div>
+
+      <div class="q" data-q="cp2"><span class="qnum">Competência 2</span><div class="qtext"><strong>Delegação e desenvolvimento</strong> — delegar com contexto, acompanhar sem microgerenciar</div>
+        <div class="likert" data-k="cp2"><label><input type="radio" name="cp2" value="1"><span class="lv">1</span><span class="ll">Inicial</span></label><label><input type="radio" name="cp2" value="2"><span class="lv">2</span></label><label><input type="radio" name="cp2" value="3"><span class="lv">3</span><span class="ll">Em dev.</span></label><label><input type="radio" name="cp2" value="4"><span class="lv">4</span></label><label><input type="radio" name="cp2" value="5"><span class="lv">5</span><span class="ll">Referência</span></label></div></div>
+
+      <div class="q" data-q="cp3"><span class="qnum">Competência 3</span><div class="qtext"><strong>Gestão de conflitos</strong> — abordar tensões diretamente, dar feedback negativo, mediar desacordos</div>
+        <div class="likert" data-k="cp3"><label><input type="radio" name="cp3" value="1"><span class="lv">1</span><span class="ll">Inicial</span></label><label><input type="radio" name="cp3" value="2"><span class="lv">2</span></label><label><input type="radio" name="cp3" value="3"><span class="lv">3</span><span class="ll">Em dev.</span></label><label><input type="radio" name="cp3" value="4"><span class="lv">4</span></label><label><input type="radio" name="cp3" value="5"><span class="lv">5</span><span class="ll">Referência</span></label></div></div>
+
+      <div class="q" data-q="cp4"><span class="qnum">Competência 4</span><div class="qtext"><strong>Direção estratégica</strong> — conectar trabalho cotidiano às metas maiores, dar clareza de rumo</div>
+        <div class="likert" data-k="cp4"><label><input type="radio" name="cp4" value="1"><span class="lv">1</span><span class="ll">Inicial</span></label><label><input type="radio" name="cp4" value="2"><span class="lv">2</span></label><label><input type="radio" name="cp4" value="3"><span class="lv">3</span><span class="ll">Em dev.</span></label><label><input type="radio" name="cp4" value="4"><span class="lv">4</span></label><label><input type="radio" name="cp4" value="5"><span class="lv">5</span><span class="ll">Referência</span></label></div></div>
+
+      <div class="q" data-q="cp5"><span class="qnum">Competência 5</span><div class="qtext"><strong>Inteligência emocional</strong> — consciência do próprio estado, impacto no time sob pressão</div>
+        <div class="likert" data-k="cp5"><label><input type="radio" name="cp5" value="1"><span class="lv">1</span><span class="ll">Inicial</span></label><label><input type="radio" name="cp5" value="2"><span class="lv">2</span></label><label><input type="radio" name="cp5" value="3"><span class="lv">3</span><span class="ll">Em dev.</span></label><label><input type="radio" name="cp5" value="4"><span class="lv">4</span></label><label><input type="radio" name="cp5" value="5"><span class="lv">5</span><span class="ll">Referência</span></label></div></div>
+
+      <div class="q" data-q="cp6"><span class="qnum">Competência 6</span><div class="qtext"><strong>Cultura de feedback</strong> — frequência e qualidade do feedback dado, abertura a receber</div>
+        <div class="likert" data-k="cp6"><label><input type="radio" name="cp6" value="1"><span class="lv">1</span><span class="ll">Inicial</span></label><label><input type="radio" name="cp6" value="2"><span class="lv">2</span></label><label><input type="radio" name="cp6" value="3"><span class="lv">3</span><span class="ll">Em dev.</span></label><label><input type="radio" name="cp6" value="4"><span class="lv">4</span></label><label><input type="radio" name="cp6" value="5"><span class="lv">5</span><span class="ll">Referência</span></label></div></div>
+    </div>
+
+    <!-- BLOCO R: REFLEXÃO -->
+    <div class="section" data-sec="4">
+      <div class="sec-head">
+        <div class="sec-num nR">R</div>
+        <div>
+          <div class="sec-tag tR">Reflexão · Contexto real</div>
+          <div class="sec-title">Sua liderança hoje</div>
+          <div class="sec-sub">Perguntas abertas para mapear o contexto real do time antes do programa começar.</div>
+        </div>
+      </div>
+
+      <div class="q"><span class="qnum">Reflexão 1</span>
+        <div class="qtext">Qual é o seu <strong>maior desafio de liderança</strong> hoje? Seja específico(a) sobre o que exatamente está difícil.</div>
+        <textarea name="ref_desafio" placeholder="Ex: um colaborador com baixo desempenho que não recebe feedback com abertura..." rows="3"></textarea></div>
+
+      <div class="q"><span class="qnum">Reflexão 2</span>
+        <div class="qtext">O que você acredita que o seu time <strong>diria sobre você</strong> — pontos fortes e o que precisa melhorar?</div>
+        <textarea name="ref_percep" placeholder="Fortes: ... / Melhorar: ..." rows="3"></textarea></div>
+
+      <div class="q"><span class="qnum">Reflexão 3</span>
+        <div class="qtext">Qual <strong>transformação</strong> você quer ver em si mesmo(a) ao final do programa? Em que situação específica quer se comportar diferente?</div>
+        <textarea name="ref_meta" placeholder="Ex: dar feedbacks negativos de forma mais direta sem que o clima fique pesado..." rows="3"></textarea></div>
+
+      <div class="q"><span class="qnum">Reflexão 4 — Confidencial</span>
+        <div class="qtext">Existe um padrão seu como líder que você reconhece mas ainda <strong>não nomeou</strong> abertamente?</div>
+        <textarea name="ref_nomeado" placeholder="Visto apenas por P&C. Use este espaço para nomear algo que ainda não foi dito." rows="3"></textarea></div>
+    </div>
+
+    <!-- BLOCO 5: COMPROMETIMENTO -->
+    <div class="section" data-sec="5">
+      <div class="sec-head">
+        <div class="sec-num nR">E</div>
+        <div>
+          <div class="sec-tag tR">Expectativas · Alinhamento</div>
+          <div class="sec-title">Comprometimento com a trilha</div>
+        </div>
+      </div>
+
+      <div class="q" data-q="comp"><span class="qnum">Comprometimento</span>
+        <div class="qtext">Em uma escala de 1 a 5, qual é sua <strong>disposição real</strong> para participar ativamente e aplicar o aprendizado no time?</div>
+        <div class="likert" data-k="comp"><label><input type="radio" name="comp" value="1"><span class="lv">1</span><span class="ll">Baixa<br>disposição</span></label><label><input type="radio" name="comp" value="2"><span class="lv">2</span></label><label><input type="radio" name="comp" value="3"><span class="lv">3</span><span class="ll">Parcial</span></label><label><input type="radio" name="comp" value="4"><span class="lv">4</span></label><label><input type="radio" name="comp" value="5"><span class="lv">5</span><span class="ll">Total</span></label></div></div>
+
+      <div class="q"><span class="qnum">Expectativas</span>
+        <div class="qtext">O que você espera que o programa <strong>não seja</strong>? O que te faria desengajar?</div>
+        <textarea name="exp_nao" placeholder="Ex: não quero slides genéricos sobre liderança sem conexão com nossa realidade..." rows="2"></textarea></div>
+    </div>
+
+    <div class="submit-area">
+      <button type="submit" class="btn" id="btn-enviar">Gerar relatórios</button>
+      <div class="snote">Dois relatórios serão gerados: seu perfil individual e o relatório para P&amp;C.<br>Use o botão de impressão em cada relatório para salvar em PDF.</div>
+    </div>
+  </form>
+</div><!-- /form-area -->
+
+<!-- ══════════════════════════════════════════
+     RESULT AREA
+══════════════════════════════════════════ -->
+<div class="result-wrap" id="result-wrap">
+
+  <div class="view-tabs">
+    <div class="vtab active" onclick="switchView('individual', this)">Perfil Individual</div>
+    <div class="vtab" onclick="switchView('gestor', this)">Relatório P&amp;C / Gestor</div>
+  </div>
+
+  <!-- ── VIEW: INDIVIDUAL ── -->
+  <div class="view active" id="view-individual">
+    <div class="print-btn-row">
+      <button class="btn" onclick="printView('individual')">Imprimir / Salvar PDF — Individual</button>
+      <button class="btn btn-sec" onclick="switchView('gestor', document.querySelectorAll(\'.vtab\')[1])">Ver relatório do gestor →</button>
+    </div>
+
+    <div class="rpt-header">
+      <div class="rpt-eyebrow">Perfil de Liderança · hub40</div>
+      <div class="rpt-name" id="i-nome">—</div>
+      <div class="rpt-meta" id="i-meta">—</div>
+    </div>
+
+    <!-- Scores DISC -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Distribuição DISC</div>
+      <div class="score-row" id="i-score-row"></div>
+    </div>
+
+    <!-- Perfil dominante -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Perfil dominante</div>
+      <div class="profile-card" id="i-profile-card"></div>
+    </div>
+
+    <!-- Charts -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Análise visual</div>
+      <div class="chart-row">
+        <div class="chart-box">
+          <div class="chart-title">Radar DISC</div>
+          <canvas id="chart-disc" class="chart-canvas" height="220"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Radar de competências</div>
+          <canvas id="chart-comp" class="chart-canvas" height="220"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Competências bar list -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Competências — autopercepção detalhada</div>
+      <div class="bar-list" id="i-comp-bars"></div>
+    </div>
+
+    <!-- Cruzamento DISC x Eneagrama -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Cruzamento DISC × Eneagrama</div>
+      <div class="cross-box" id="i-cross"></div>
+    </div>
+
+    <!-- Eneagrama -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Eneagrama — padrão motivacional</div>
+      <div class="insight-grid" id="i-enea-insights"></div>
+    </div>
+
+    <!-- Pontos cegos -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Pontos cegos potenciais</div>
+      <div class="blind-spot" id="i-blindspot"></div>
+    </div>
+
+    <!-- Reflexões -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Suas reflexões abertas</div>
+      <div class="open-list" id="i-open-list"></div>
+    </div>
+
+    <!-- Prioridades PDI -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Sugestão de foco para o PDI</div>
+      <div class="gest-recom" id="i-pdi"></div>
+    </div>
+
+  </div><!-- /view-individual -->
+
+  <!-- ── VIEW: GESTOR ── -->
+  <div class="view" id="view-gestor">
+    <div class="print-btn-row">
+      <button class="btn" onclick="printView('gestor')">Imprimir / Salvar PDF — Gestor</button>
+    </div>
+
+    <div class="gest-header">
+      <div class="rpt-eyebrow" style="color:rgba(255,255,255,.5);margin-bottom:4px;">Relatório para P&amp;C / Gestor · hub40</div>
+      <div class="gest-title" id="g-nome">—</div>
+      <div class="gest-sub" id="g-meta">—</div>
+      <div class="gest-meta-row" id="g-pills-row"></div>
+    </div>
+
+    <!-- Resumo executivo -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Resumo executivo</div>
+      <div class="cross-box" id="g-resumo"></div>
+    </div>
+
+    <!-- Scores lado a lado -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Scores consolidados</div>
+      <div class="score-row" id="g-score-row"></div>
+    </div>
+
+    <!-- Chart row -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Análise visual</div>
+      <div class="chart-row">
+        <div class="chart-box">
+          <div class="chart-title">DISC</div>
+          <canvas id="chart-disc-g" class="chart-canvas" height="220"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Competências</div>
+          <canvas id="chart-comp-g" class="chart-canvas" height="220"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flags para o gestor -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Alertas e sinais de atenção</div>
+      <div id="g-flags"></div>
+    </div>
+
+    <!-- Cruzamento DISC x Eneagrama gestor -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Interpretação DISC × Eneagrama</div>
+      <div class="cross-box" id="g-cross"></div>
+    </div>
+
+    <!-- Recomendações -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Recomendações para a trilha</div>
+      <div class="gest-recom" id="g-recom"></div>
+    </div>
+
+    <!-- Respostas abertas (gestor) -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Respostas abertas relevantes</div>
+      <div class="open-list" id="g-open-list"></div>
+    </div>
+
+    <!-- Comprometimento -->
+    <div class="rpt-section">
+      <div class="rpt-section-title">Nível de comprometimento declarado</div>
+      <div class="flag-box" id="g-comprometimento"></div>
+    </div>
+
+  </div><!-- /view-gestor -->
+
+</div><!-- /result-wrap -->
+
+</div><!-- /shell -->
+
+<script>
+// ═══════════════════════════════════════════
+// DATA TABLES
+// ═══════════════════════════════════════════
+const DISC_LABELS = { D:'Dominância', I:'Influência', S:'Estabilidade', C:'Conformidade' };
+const DISC_COLORS = { D:'#1F6BFF', I:'#2BD9B9', S:'#8C7BFF', C:'#F5B83D' };
+const DISC_DESCS = {
+  D: 'Perfil orientado a resultados, decisão rápida e assertividade. Lidera com foco em metas e não hesita em tomar posições difíceis. Tende a baixa tolerância com lentidão e indecisão.',
+  I: 'Perfil orientado a pessoas e influência. Lidera pelo entusiasmo, conexão e capacidade de engajar. Tem facilidade para construir clima positivo e mobilizar times em torno de ideias.',
+  S: 'Perfil orientado à estabilidade e consistência. Lidera com paciência, lealdade e cuidado com o time. Cria ambientes de segurança psicológica, mas pode resistir a mudanças necessárias.',
+  C: 'Perfil orientado à qualidade e análise. Lidera com rigor, precisão e atenção a processos. Minimiza erros e garante padrões elevados, mas pode travar decisões em busca de perfeição.'
+};
+const DISC_BLINDSPOTS = {
+  D: ['Pode parecer impositivo(a) ou insensível ao ritmo do time','Tende a decidir sem consultar — pode gerar resistência','Baixa tolerância à ambiguidade pode criar pressão excessiva'],
+  I: ['Pode evitar conversas difíceis para preservar o clima','Tendência a superestimar o entusiasmo do time','Pode ser percebido(a) como pouco concreto(a) nas cobranças'],
+  S: ['Pode adiar mudanças necessárias por receio de desequilibrar','Tende a absorver problemas sem comunicar ao time','Dificuldade em dar feedback assertivo sem suavizar demais'],
+  C: ['Pode travar decisões esperando mais dados do que o necessário','Tendência ao perfeccionismo pode frustrar times mais ágeis','Pode ser percebido(a) como rígido(a) ou difícil de convencer']
+};
+
+const ENEA_NAMES = ['','Perfeccionista','Prestativo','Realizador','Individualista','Investigador','Leal','Entusiasta','Desafiador','Pacificador'];
+const ENEA_CORE = ['','Perfeição e integridade','Ajuda e conexão','Conquista e eficiência','Significado e autenticidade','Conhecimento e privacidade','Segurança e lealdade','Prazer e possibilidades','Força e controle','Paz e harmonia'];
+const ENEA_LID_FORTE = [
+  '',
+  'Alta exigência com padrões, organização e ética no time',
+  'Empatia excepcional, desenvolvimento de pessoas, clima positivo',
+  'Foco em metas, pragmatismo, capacidade de inspirar pelo exemplo',
+  'Autenticidade, visão criativa, profundidade nas relações',
+  'Análise criteriosa, domínio técnico, tomadas de decisão embasadas',
+  'Lealdade ao time, antecipação de riscos, confiabilidade',
+  'Visão de possibilidades, energia positiva, inovação',
+  'Proteção do time, clareza de posição, coragem para confrontos',
+  'Mediação de conflitos, construção de consenso, clima harmonioso'
+];
+const ENEA_LID_ATENCAO = [
+  '',
+  'Pode ser crítico(a) em excesso — times se sentem nunca suficientes',
+  'Dificuldade de estabelecer limites — pode ser manipulado(a)',
+  'Foco excessivo em imagem — pode sacrificar autenticidade',
+  'Variações de humor afetam o clima do time',
+  'Isolamento excessivo — pode parecer distante ou hermético(a)',
+  'Desconfiança pode paralisar decisões ou criar clima de tensão',
+  'Dificuldade em se aprofundar — pode ser superficial nas cobranças',
+  'Intensidade pode intimidar ou desengajar pessoas mais sensíveis',
+  'Pode evitar conflitos necessários — deixa tensões sem resolução'
+];
+
+const COMP_LABELS = ['Comunicação','Delegação','Conflitos','Direção','IE','Feedback'];
+const COMP_COLORS = ['#1F6BFF','#2BD9B9','#8C7BFF','#F5B83D','#5C93FF','#4DD0E1'];
+
+// DISC × Eneagrama cross-reference
+function getCross(discDom, enea1) {
+  const crosses = {
+    'D_8': 'Combinação de alta força — Dominância DISC com Desafiador Eneagrama. Liderança com presença forte, decisiva e protetora. O risco é a intensidade excessiva: o time pode se sentir pressionado. Trabalhar escuta e moderação da voz é essencial.',
+    'D_3': 'Combinação orientada a resultados — perfil altamente realizado e assertivo. Excelente para times que precisam de ritmo e metas claras. Atenção: pode sacrificar clima em prol de entrega.',
+    'D_1': 'Combinação de alta exigência — decisivo(a) e perfeccionista. Garante padrões elevados e foco em resultados. Risco: criar ambiente de cobrança excessiva que compromete segurança psicológica.',
+    'I_2': 'Combinação centrada em pessoas — influente e prestativo(a). Excelente para clima e engajamento. Ponto de atenção: dificuldade em dar feedbacks diretos e fazer cobranças necessárias.',
+    'I_7': 'Combinação de alta energia — entusiasta e influente. Inspira times e gera movimento. Atenção: pode perder foco e consistência, especialmente em processos de longo prazo.',
+    'I_3': 'Combinação de alta performance social — realizador(a) com forte capacidade de engajamento. Lidera pelo exemplo e carisma. Risco: imagem pode sobrepor autenticidade.',
+    'S_9': 'Combinação de alta harmonia — estável e pacificador(a). Cria ambientes seguros e de baixo conflito. Ponto de atenção: pode evitar confrontos necessários e adiar decisões difíceis.',
+    'S_6': 'Combinação de alta lealdade — consistente, confiável e atento(a) a riscos. Excelente para times que precisam de previsibilidade. Pode ser excessivamente cauteloso(a) e resistente a inovação.',
+    'C_5': 'Combinação analítica — criteriosa, aprofundada e técnica. Garante qualidade e embasamento nas decisões. Risco: lentidão na entrega e dificuldade de comunicar o raciocínio para o time.',
+    'C_1': 'Combinação de máxima exigência — perfeccionismo em dobro. Garante alta qualidade, mas pode gerar esgotamento no time. Trabalhar flexibilidade e "bom o suficiente" é prioritário.',
+  };
+  const key = `${discDom}_${enea1}`;
+  return crosses[key] || `Perfil ${discDom} (DISC) com motivação central de Tipo ${enea1} (${ENEA_NAMES[enea1]}). A combinação indica um(a) líder com estilo ${DISC_LABELS[discDom].toLowerCase()}, movido(a) por ${ENEA_CORE[enea1].toLowerCase()}. Esta combinação define tanto os pontos fortes quanto os padrões de desgaste que precisam de atenção.`;
+}
+
+// ═══════════════════════════════════════════
+// FORM INTERACTIONS
+// ═══════════════════════════════════════════
+document.querySelectorAll('.likert').forEach(l => {
+  l.querySelectorAll('label').forEach(lb => {
+    lb.addEventListener('click', () => {
+      l.querySelectorAll('label').forEach(x => x.classList.remove('sel'));
+      lb.classList.add('sel');
+      const q = l.closest('.q');
+      if (q) q.classList.add('ok');
+      updateProgress();
+    });
+  });
+});
+
+let dragSrc = null;
+document.querySelectorAll('.rank-item').forEach(item => {
+  item.addEventListener('dragstart', e => { dragSrc = item; e.dataTransfer.effectAllowed = 'move'; });
+  item.addEventListener('dragover', e => { e.preventDefault(); item.classList.add('drag-over'); });
+  item.addEventListener('dragleave', () => item.classList.remove('drag-over'));
+  item.addEventListener('drop', e => {
+    e.preventDefault(); item.classList.remove('drag-over');
+    if (dragSrc !== item) {
+      const list = item.parentNode;
+      const items = [...list.children];
+      const si = items.indexOf(dragSrc), ti = items.indexOf(item);
+      if (si < ti) list.insertBefore(dragSrc, item.nextSibling);
+      else list.insertBefore(dragSrc, item);
+      updateBadges();
+    }
+  });
+});
+function updateBadges() {
+  document.querySelectorAll('.rank-item').forEach((item, i) => { item.querySelector('.rbadge').textContent = i + 1; });
+}
+
+function updateProgress() {
+  const total = document.querySelectorAll('.likert').length;
+  const done = document.querySelectorAll('.q.ok').length;
+  const pct = Math.min(Math.round(done / total * 95), 95);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+}
+
+// ═══════════════════════════════════════════
+// SCORING
+// ═══════════════════════════════════════════
+function discScores() {
+  const map = { D:['d1','d2','d3','d4'], I:['i1','i2','i3','i4'], S:['s1','s2','s3','s4'], C:['c1','c2','c3','c4'] };
+  const out = {};
+  for (const [dim, ks] of Object.entries(map)) {
+    let t = 0, n = 0;
+    ks.forEach(k => { const el = document.querySelector(`input[name="${k}"]:checked`); if (el) { t += +el.value; n++; } });
+    out[dim] = n > 0 ? Math.round(t / n * 20) : 0;
+  }
+  return out;
+}
+function compScores() {
+  return ['cp1','cp2','cp3','cp4','cp5','cp6'].map(k => {
+    const el = document.querySelector(`input[name="${k}"]:checked`);
+    return el ? +el.value : 0;
+  });
+}
+function getOpen(name) { const el = document.querySelector(`[name="${name}"]`); return el ? el.value.trim() : ''; }
+function getEnea() { return [...document.querySelectorAll('#rank-enea .rank-item')].map(x => +x.dataset.t); }
+
+// ═══════════════════════════════════════════
+// RENDER REPORTS
+// ═══════════════════════════════════════════
+let charts = [];
+function destroyCharts() { charts.forEach(c => c.destroy()); charts = []; }
+
+function renderReports() {
+  destroyCharts();
+
+  const nome = document.getElementById('f-nome').value || 'Participante';
+  const cargo = document.getElementById('f-cargo').value || '';
+  const area = document.getElementById('f-area').value || '';
+  const tempo = document.getElementById('f-tempo').value || '';
+  const tamanho = document.getElementById('f-tamanho').value || '';
+  const data = document.getElementById('f-data').value || new Date().toLocaleDateString('pt-BR');
+
+  const disc = discScores();
+  const comps = compScores();
+  const enea = getEnea();
+  const enea1 = enea[0], enea2 = enea[1];
+
+  const sorted = Object.entries(disc).sort((a,b) => b[1]-a[1]);
+  const dominant = sorted[0][0];
+  const compVal = +( document.querySelector('input[name="comp"]:checked')?.value || 3 );
+
+  // ── INDIVIDUAL ──
+  document.getElementById('i-nome').textContent = nome;
+  document.getElementById('i-meta').textContent = `${cargo}${area ? ' · ' + area : ''} · ${data}`;
+
+  // Score cards
+  const scoreRow = document.getElementById('i-score-row');
+  scoreRow.innerHTML = '';
+  ['D','I','S','C'].forEach(d => {
+    const card = document.createElement('div');
+    card.className = 'score-card';
+    card.style.borderColor = DISC_COLORS[d] + '33';
+    card.innerHTML = `<div class="sc-label" style="color:${DISC_COLORS[d]}">${d} · ${DISC_LABELS[d]}</div><div class="sc-val" style="color:${DISC_COLORS[d]}">${disc[d]}%</div><div class="sc-pct">${disc[d]>=70?'Alto':disc[d]>=40?'Médio':'Baixo'}</div>`;
+    scoreRow.appendChild(card);
+  });
+
+  // Profile card
+  document.getElementById('i-profile-card').innerHTML = `
+    <div class="profile-badge" style="background:${DISC_COLORS[dominant]}22;color:${DISC_COLORS[dominant]};font-family:'Outfit',sans-serif;">${dominant}</div>
+    <div class="profile-content">
+      <div class="profile-dim" style="color:${DISC_COLORS[dominant]}">Perfil dominante · DISC ${dominant}</div>
+      <div class="profile-name">${DISC_LABELS[dominant]}</div>
+      <div class="profile-desc">${DISC_DESCS[dominant]}</div>
+    </div>`;
+
+  // Charts — DISC radar
+  const discCtx = document.getElementById('chart-disc').getContext('2d');
+  charts.push(new Chart(discCtx, {
+    type: 'radar',
+    data: {
+      labels: ['D','I','S','C'],
+      datasets: [{ label: 'DISC', data: [disc.D, disc.I, disc.S, disc.C],
+        backgroundColor: 'rgba(31,107,255,.12)', borderColor: '#1F6BFF', borderWidth: 2,
+        pointBackgroundColor: '#1F6BFF', pointRadius: 4 }]
+    },
+    options: { scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, font: {size:10} }, grid: { color:'rgba(0,0,0,.07)' }, pointLabels: { font: {size:13, weight:'500'} } } }, plugins: { legend: { display: false } }, animation: { duration: 800 } }
+  }));
+
+  // Competências radar
+  const compCtx = document.getElementById('chart-comp').getContext('2d');
+  charts.push(new Chart(compCtx, {
+    type: 'radar',
+    data: {
+      labels: COMP_LABELS,
+      datasets: [{ label: 'Competências', data: comps,
+        backgroundColor: 'rgba(43,217,185,.12)', borderColor: '#2BD9B9', borderWidth: 2,
+        pointBackgroundColor: '#2BD9B9', pointRadius: 4 }]
+    },
+    options: { scales: { r: { min: 0, max: 5, ticks: { stepSize: 1, font:{size:10} }, grid:{color:'rgba(0,0,0,.07)'}, pointLabels:{font:{size:11}} } }, plugins:{legend:{display:false}}, animation:{duration:800} }
+  }));
+
+  // Comp bar list
+  const barList = document.getElementById('i-comp-bars');
+  barList.innerHTML = '';
+  COMP_LABELS.forEach((lb, i) => {
+    const pct = comps[i] * 20;
+    const div = document.createElement('div');
+    div.className = 'bar-row';
+    div.innerHTML = `<span class="bar-label">${lb}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${COMP_COLORS[i]}"></div></div><span class="bar-val">${comps[i]}/5</span>`;
+    barList.appendChild(div);
+  });
+
+  // Cross
+  document.getElementById('i-cross').innerHTML = `<div class="cross-title">DISC ${dominant} × Eneagrama Tipo ${enea1} (${ENEA_NAMES[enea1]})</div><div class="cross-content">${getCross(dominant, enea1)}</div>`;
+
+  // Enea insights
+  const eneaInsights = document.getElementById('i-enea-insights');
+  eneaInsights.innerHTML = `
+    <div class="insight-box" style="border-color:rgba(43,217,185,.25);background:var(--teal-light)">
+      <div class="ib-label" style="color:var(--teal)">Tipo 1º · ${ENEA_NAMES[enea1]}</div>
+      <div class="ib-text"><strong>Motivação central:</strong> ${ENEA_CORE[enea1]}<br><br><strong>Força de liderança:</strong> ${ENEA_LID_FORTE[enea1]}</div>
+    </div>
+    <div class="insight-box" style="border-color:rgba(245,184,61,.25);background:var(--gold-light)">
+      <div class="ib-label" style="color:var(--gold)">Tipo 2º · ${ENEA_NAMES[enea2]}</div>
+      <div class="ib-text"><strong>Motivação secundária:</strong> ${ENEA_CORE[enea2]}<br><br><strong>Força complementar:</strong> ${ENEA_LID_FORTE[enea2]}</div>
+    </div>
+    <div class="insight-box" style="grid-column:1/-1;border-color:rgba(31,107,255,.25);background:var(--accent-light)">
+      <div class="ib-label" style="color:var(--accent-mid)">Ponto de atenção · Tipo ${enea1}</div>
+      <div class="ib-text">${ENEA_LID_ATENCAO[enea1]}</div>
+    </div>`;
+
+  // Pontos cegos
+  const blindItems = DISC_BLINDSPOTS[dominant];
+  document.getElementById('i-blindspot').innerHTML = `<div class="blind-title">Pontos cegos mais prováveis — perfil ${dominant}</div><div class="blind-items">${blindItems.map(b=>`<div class="blind-item">${b}</div>`).join('')}</div>`;
+
+  // Reflexões abertas individual
+  const openFields = [
+    { n:'enea_medo', l:'Maior medo como líder' },
+    { n:'enea_stress', l:'Comportamento sob pressão' },
+    { n:'ref_desafio', l:'Principal desafio atual' },
+    { n:'ref_meta', l:'Transformação desejada' },
+  ];
+  const iOpenList = document.getElementById('i-open-list');
+  iOpenList.innerHTML = '';
+  openFields.forEach(f => {
+    const v = getOpen(f.n);
+    if (v) { const d = document.createElement('div'); d.className = 'open-item'; d.innerHTML = `<div class="oi-label">${f.l}</div><div class="oi-text">${v}</div>`; iOpenList.appendChild(d); }
+  });
+
+  // PDI suggestions (baseado nas 2 menores competências)
+  const compWithIdx = comps.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v);
+  const top2gaps = compWithIdx.slice(0,2);
+  const pdiItems = top2gaps.map(g => `<div class="recom-item"><strong>${COMP_LABELS[g.i]}:</strong> Score ${g.v}/5 — priorize este eixo no PDI. Busque módulos e aplicações práticas da trilha que desenvolvam especificamente esta competência.</div>`).join('');
+  document.getElementById('i-pdi').innerHTML = `<div class="gest-recom-title">Foco sugerido para PDI (baseado nos menores scores)</div><div class="recom-list">${pdiItems}</div>`;
+
+  // ── GESTOR ──
+  document.getElementById('g-nome').textContent = nome;
+  document.getElementById('g-meta').textContent = `${cargo}${area?' · '+area:''} · Assessment em ${data}`;
+  document.getElementById('g-pills-row').innerHTML = `
+    <span class="gest-pill">Time: ${tamanho||'N/I'}</span>
+    <span class="gest-pill">Tempo como líder: ${tempo||'N/I'}</span>
+    <span class="gest-pill">DISC: ${dominant} (${DISC_LABELS[dominant]})</span>
+    <span class="gest-pill">Eneagrama: Tipo ${enea1} · ${ENEA_NAMES[enea1]}</span>`;
+
+  // Resumo executivo gestor
+  const avgComp = Math.round(comps.reduce((a,b)=>a+b,0)/comps.length * 10)/10;
+  document.getElementById('g-resumo').innerHTML = `
+    <div class="cross-title">Visão geral do perfil</div>
+    <div class="cross-content">
+      <strong>${nome}</strong> apresenta perfil DISC dominante <strong>${dominant} (${DISC_LABELS[dominant]})</strong> com score de ${disc[dominant]}%, e padrão motivacional central de Tipo <strong>${enea1} — ${ENEA_NAMES[enea1]}</strong> (Eneagrama). A média de autopercepção de competências é <strong>${avgComp}/5</strong>.
+      <br><br>
+      As competências com menor score declarado são <strong>${COMP_LABELS[compWithIdx[0].i]}</strong> (${compWithIdx[0].v}/5) e <strong>${COMP_LABELS[compWithIdx[1].i]}</strong> (${compWithIdx[1].v}/5). Esses gaps indicam onde a trilha pode ter maior impacto para este(a) líder.
+      <br><br>
+      Comprometimento declarado com o programa: <strong>${compVal}/5</strong> — ${compVal>=4?'alto nível de disposição, perfil receptivo ao desenvolvimento':'disposição parcial — recomendável explorar motivações e eventuais resistências antes do início'}.
+    </div>`;
+
+  // Score cards gestor
+  const gScoreRow = document.getElementById('g-score-row');
+  gScoreRow.innerHTML = '';
+  ['D','I','S','C'].forEach(d => {
+    const card = document.createElement('div');
+    card.className = 'score-card';
+    card.style.borderColor = DISC_COLORS[d]+'33';
+    card.innerHTML = `<div class="sc-label" style="color:${DISC_COLORS[d]}">${d} · ${DISC_LABELS[d]}</div><div class="sc-val" style="color:${DISC_COLORS[d]}">${disc[d]}%</div><div class="sc-pct">${disc[d]>=70?'Alto':disc[d]>=40?'Médio':'Baixo'}</div>`;
+    gScoreRow.appendChild(card);
+  });
+
+  // Charts gestor
+  const dg = document.getElementById('chart-disc-g').getContext('2d');
+  charts.push(new Chart(dg, {
+    type: 'bar',
+    data: { labels:['D','I','S','C'], datasets:[{ data:[disc.D,disc.I,disc.S,disc.C], backgroundColor:['#1F6BFF','#2BD9B9','#8C7BFF','#F5B83D'].map(c=>c+'CC'), borderRadius:6, borderSkipped:false }] },
+    options: { indexAxis:'y', scales:{x:{min:0,max:100,ticks:{font:{size:11}},grid:{color:'rgba(0,0,0,.06)'}},y:{ticks:{font:{size:13,weight:'500'}}}}, plugins:{legend:{display:false}}, animation:{duration:800} }
+  }));
+
+  const cg = document.getElementById('chart-comp-g').getContext('2d');
+  charts.push(new Chart(cg, {
+    type: 'radar',
+    data: { labels:COMP_LABELS, datasets:[{ data:comps, backgroundColor:'rgba(31,107,255,.1)', borderColor:'#1F6BFF', borderWidth:2, pointBackgroundColor:'#1F6BFF', pointRadius:4 }] },
+    options: { scales:{r:{min:0,max:5,ticks:{stepSize:1,font:{size:10}},grid:{color:'rgba(0,0,0,.07)'},pointLabels:{font:{size:11}}}}, plugins:{legend:{display:false}}, animation:{duration:800} }
+  }));
+
+  // Flags
+  const flags = [];
+  if (compWithIdx[0].v <= 2) flags.push({ t:`Gap crítico: ${COMP_LABELS[compWithIdx[0].i]}`, d:`Score de ${compWithIdx[0].v}/5 — este é provavelmente o maior gap de desenvolvimento. Garantir que a trilha endereça diretamente este eixo.` });
+  if (compVal <= 2) flags.push({ t:'Comprometimento baixo declarado', d:`Score ${compVal}/5 — recomendável uma conversa antes do início da trilha para entender possíveis resistências ou contexto limitante.` });
+  if (disc[dominant] >= 80 && dominant === 'D') flags.push({ t:'Alta dominância — risco de microgestão', d:'Score D acima de 80% indica perfil muito assertivo. Acompanhar se o time tem espaço de autonomia suficiente.' });
+  if (disc.S >= 70 && disc.D <= 30) flags.push({ t:'Alta estabilidade com baixa assertividade', d:'Combinação que pode dificultar cobranças e conversas difíceis. Priorizar módulo de feedback e gestão de conflitos.' });
+  if (getOpen('ref_nomeado')) flags.push({ t:'Padrão confidencial declarado', d:'Este líder nomeou um padrão não verbalizado antes. Recomendável abordar em sessão individual de acompanhamento.' });
+  const flagsEl = document.getElementById('g-flags');
+  flagsEl.innerHTML = flags.length ? flags.map(f=>`<div class="flag-box"><div class="flag-title">⚑ ${f.t}</div><div class="flag-text">${f.d}</div></div>`).join('') : '<div class="flag-box" style="border-color:var(--teal);background:var(--teal-light)"><div class="flag-title" style="color:var(--teal)">✓ Nenhum alerta crítico identificado</div><div class="flag-text">O perfil não apresenta combinações de risco alto. Acompanhamento padrão é suficiente.</div></div>';
+
+  // Cross gestor
+  document.getElementById('g-cross').innerHTML = `<div class="cross-title">DISC ${dominant} × Eneagrama Tipo ${enea1} (${ENEA_NAMES[enea1]})</div><div class="cross-content">${getCross(dominant,enea1)}<br><br><strong>Ponto de atenção do Eneagrama:</strong> ${ENEA_LID_ATENCAO[enea1]}</div>`;
+
+  // Recomendações gestor
+  const recomItems = [
+    `Priorizar o desenvolvimento de <strong>${COMP_LABELS[compWithIdx[0].i]}</strong> nos módulos da trilha — gap mais significativo declarado`,
+    `Acompanhar de perto o M${dominant==='D'||dominant==='I'?'1':'3'} — perfil ${dominant} tende a ${dominant==='D'?'pular etapas reflexivas':dominant==='I'?'subestimar a parte analítica':'resistir a mudanças rápidas'}`,
+    `Cruzar os resultados deste assessment com o 360° do time ao final da trilha para validar a autopercepção`,
+    `Sessão individual de acompanhamento na semana 11 deve focar em ${COMP_LABELS[compWithIdx[0].i].toLowerCase()} e ${COMP_LABELS[compWithIdx[1].i].toLowerCase()}`
+  ];
+  document.getElementById('g-recom').innerHTML = `<div class="gest-recom-title">Recomendações para acompanhamento</div><div class="recom-list">${recomItems.map(r=>`<div class="recom-item">${r}</div>`).join('')}</div>`;
+
+  // Abertas gestor (inclui campo confidencial)
+  const gOpenFields = [
+    { n:'ref_desafio', l:'Principal desafio declarado' },
+    { n:'ref_percep', l:'Autopercepção (como acredita que o time o(a) vê)' },
+    { n:'ref_meta', l:'Transformação desejada na trilha' },
+    { n:'ref_nomeado', l:'Padrão não verbalizado (confidencial)' },
+    { n:'enea_medo', l:'Maior medo como líder' },
+    { n:'enea_stress', l:'Comportamento sob pressão' },
+    { n:'exp_nao', l:'O que não quer no programa' },
+  ];
+  const gOpenList = document.getElementById('g-open-list');
+  gOpenList.innerHTML = '';
+  gOpenFields.forEach(f => {
+    const v = getOpen(f.n);
+    if (v) { const d = document.createElement('div'); d.className = 'open-item'; d.innerHTML = `<div class="oi-label">${f.l}</div><div class="oi-text">${v}</div>`; gOpenList.appendChild(d); }
+  });
+
+  // Comprometimento gestor
+  const compLabels = ['','Muito baixo — investigar resistências antes de incluir na turma','Baixo — conversar individualmente antes do kickoff','Médio — acompanhar nas primeiras semanas','Alto — perfil receptivo','Máximo — perfil altamente motivado'];
+  document.getElementById('g-comprometimento').innerHTML = `<div class="flag-title">Comprometimento declarado: ${compVal}/5</div><div class="flag-text">${compLabels[compVal]}</div>`;
+}
+
+// ═══════════════════════════════════════════
+// FORM SUBMIT
+// ═══════════════════════════════════════════
+document.getElementById('main-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  renderReports();
+  document.getElementById('form-area').style.display = 'none';
+  document.getElementById('result-wrap').classList.add('show');
+  document.getElementById('prog-fill').style.width = '100%';
+  document.getElementById('prog-pct').textContent = '100%';
+  document.getElementById('prog-text').textContent = 'Relatórios gerados';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ═══════════════════════════════════════════
+// VIEW SWITCHING
+// ═══════════════════════════════════════════
+function switchView(id, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.vtab').forEach(t => t.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ═══════════════════════════════════════════
+// PRINT
+// ═══════════════════════════════════════════
+function printView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('print-active'));
+  document.getElementById('view-' + id).classList.add('print-active');
+  setTimeout(() => window.print(), 150);
+}
+
+// ─── Init date ───
+document.getElementById('f-data').value = new Date().toLocaleDateString('pt-BR');
+</script>
+</body>
+</html>
